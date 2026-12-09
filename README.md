@@ -226,7 +226,7 @@ It takes the following mandatory arguments:
 * `method`: zookeeper
 * `path`: the zookeeper path where ephemeral nodes will be created for each available service server
 * `hosts`: the list of zookeeper servers to query
-* `retry_policy`: the retry policy (exponential back-off) when connecting to zookeeper servers and making network calls: `max_attempts` maximum number of all attempts (including original attempt), `max_delay` maxmimum delay in seconds for all attempts (including original attempt), `base_interval` retry interval in seconds for first retry attempt, `max_interval` maximum interval in seconds for each retry attempt. By default the retry policy is disabled.
+* `retry_policy`: the retry policy (exponential back-off) when connecting to zookeeper servers and making network calls: `max_attempts` maximum number of all attempts (including original attempt), `max_delay` maximum delay in seconds for all attempts (including original attempt), `base_interval` retry interval in seconds for first retry attempt, `max_interval` maximum interval in seconds for each retry attempt. By default the retry policy is disabled.
 
 The watcher assumes that each node under `path` represents a service server.
 
@@ -344,7 +344,7 @@ watcher_name: weight
 second_watcher_name: weight
 ```
 
-It is a simple dictionary in YAML where the key refers to the watcher nam
+It is a simple dictionary in YAML where the key refers to the watcher name
 (as provided to the `MultiWatcher`) and the value is an integer, non-negative
 weight that determines the probability for that watcher to be chosen.
 
@@ -354,7 +354,7 @@ The `UnionResolver` merges the backends from each child watcher into a single li
 For example, with two children watchers that have backends of `[a, b]` and `[c, d]`,
 it will return `[a, b, c, d]`.
 
-The `config_for_generator` cannot be easily merged; intead, we pick the first non-empty
+The `config_for_generator` cannot be easily merged; instead, we pick the first non-empty
 config. As such, when using `union` you should ensure that only one watcher returns
 a config or that all watchers have the same config.
 
@@ -366,7 +366,7 @@ The `SequentialResolver` goes through a specific ordering of watchers and return
 first set of backends that did not error or return an empty set.
 If `sequential_order` is `['primary', 'secondary']`, it will first read the backends from
 `primary`; `secondary` will only be read if the `primary` fails (by returning an empty set
-of backends). The smae method is used for the `config_for_generator`.
+of backends). The same method is used for the `config_for_generator`.
 
 It takes the following options:
 
@@ -496,7 +496,7 @@ should be written to.
 ### HAProxy shared HTTP Frontend ###
 
 For HTTP-only services, it is not always necessary or desirable to dedicate a TCP port per service, since HAProxy can route traffic based on host headers.
-To support this, the optional `shared_frontend` section can be added to both the `haproxy` section and each indvidual service definition.
+To support this, the optional `shared_frontend` section can be added to both the `haproxy` section and each individual service definition.
 Synapse will concatenate them all into a single frontend section in the generated haproxy.cfg file.
 Note that synapse does not assemble the routing ACLs for you; you have to do that yourself based on your needs.
 This is probably most useful in combination with the `service_conf_dir` directive in a case where the individual service config files are being distributed by a configuration manager such as puppet or chef, or bundled into service packages.
